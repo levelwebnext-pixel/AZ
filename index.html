@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZ Cafe & Pool | Premium Billiards & Culinary</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00d4ff;
+            --dark-bg: #050505;
+            --card-bg: #111111;
+            --accent: #f39c12;
+            --text-color: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 2000;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--neon-blue); }
+
+        /* --- Hero Section --- */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), var(--dark-bg)), 
+                        url('foto/cafe.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #fff;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+        }
+
+        .hero-title span { color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue); }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        /* --- Container & Titles --- */
+        .container { max-width: 1100px; margin: auto; padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; }
+        .section-title span { color: var(--neon-blue); }
+
+        /* --- Menu Section --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--neon-blue); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
+        .card-content { padding: 25px; }
+        .price-list { list-style: none; margin-top: 15px; }
+        .price-list li {
+            display: flex; justify-content: space-between;
+            padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .price-list li span:last-child { color: var(--neon-blue); font-weight: bold; }
+
+        /* --- Booking Form --- */
+        .booking-box {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--neon-blue); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px;
+        }
+
+        /* --- Custom Photo Gallery --- */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 15px;
+            height: 250px; background: #222; border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .gallery-item .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0, 212, 255, 0.7), transparent);
+            display: flex; align-items: flex-end; justify-content: center;
+            padding-bottom: 20px; opacity: 0; transition: 0.4s;
+        }
+        .gallery-item:hover .overlay { opacity: 1; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block; padding: 15px 35px; border-radius: 50px;
+            font-weight: bold; text-decoration: none; transition: 0.3s;
+            cursor: pointer; border: none; text-transform: uppercase;
+        }
+        .btn-primary { background: var(--neon-blue); color: #000; width: 100%; }
+        .btn-outline { border: 2px solid var(--neon-blue); color: var(--neon-blue); background: transparent; }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--neon-blue); }
+
+        /* --- Floating WA --- */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25d366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 30px; z-index: 3000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4); text-decoration: none;
+        }
+
+        footer { padding: 80px 20px; background: #000; text-align: center; border-top: 1px solid #111; }
+
+        @media (max-width: 768px) { .hero-title { font-size: 3rem; } nav a { margin: 0 5px; font-size: 0.7rem; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#pool">Biliar</a>
+        <a href="#booking">Pesan Meja</a>
+    </nav>
+
+    <header id="home">
+        <h1 class="hero-title">AZ <span>CAFE & POOL</span></h1>
+        <p class="hero-tagline">Premium Experience Sidoarjo</p>
+        <a href="#booking" class="btn btn-outline">Booking Sekarang</a>
+    </header>
+
+    <div class="container" id="menu">
+        <h2 class="section-title">Menu <span>Favorit</span></h2>
+        <div class="grid">
+            <div class="card">
+                <img src="foto/makanan.jpg" class="card-img" alt="Food">
+                <div class="card-content">
+                    <h3>Makanan Berat</h3>
+                    <ul class="price-list">
+                        <li><span>Iga Penyet AZ</span> <span>Rp 70.800</span></li>
+                        <li><span>Nasi Goreng Spesial</span> <span>Rp 42.000</span></li>
+                        <li><span>Gurami Asam Manis</span> <span>Rp 90.000</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <img src="foto/minuman.jpg" class="card-img" alt="Drink">
+                <div class="card-content">
+                    <h3>Drinks & Snack</h3>
+                    <ul class="price-list">
+                        <li><span>Aneka Juice Segar</span> <span>Rp 30.000</span></li>
+                        <li><span>Pisang Keju Coklat</span> <span>Rp 26.400</span></li>
+                        <li><span>Kopi & Squash</span> <span>Mulai 20k</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="pool" style="background: rgba(255,255,255,0.02); border-radius: 40px;">
+        <h2 class="section-title">Professional <span>Arena</span></h2>
+        <div class="photo-gallery">
+            <div class="gallery-item">
+                <img src="foto/bilyard.jpg" alt="Meja Biliar">
+                <div class="overlay"><span>Pro Table</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="foto/cafe.jpg" alt="Suasana">
+                <div class="overlay"><span>Elite Lounge</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?w=500" alt="Stik">
+                <div class="overlay"><span>Quality Cues</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500" alt="Music">
+                <div class="overlay"><span>Live Music</span></div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:30px;">
+             <a href="https://maps.app.goo.gl/GxwDyqBSJCkKVQz16" target="_blank" class="btn btn-outline" style="font-size:0.8rem">Lihat Lokasi di Maps</a>
+        </div>
+    </div>
+
+    <div class="container" id="booking">
+        <h2 class="section-title">Reservasi <span>Meja</span></h2>
+        <div class="booking-box">
+            <div class="form-group">
+                <label>Nama Anda</label>
+                <input type="text" id="nama" placeholder="Masukkan nama...">
+            </div>
+            <div class="form-group">
+                <label>Pilih Tanggal</label>
+                <input type="date" id="tanggal">
+            </div>
+            <div class="form-group">
+                <label>Jam Main</label>
+                <input type="time" id="jam">
+            </div>
+            <div class="form-group">
+                <label>Durasi</label>
+                <select id="durasi">
+                    <option value="1 Jam">1 Jam</option>
+                    <option value="2 Jam">2 Jam</option>
+                    <option value="3 Jam">3 Jam</option>
+                    <option value="Paket Member">Paket Member</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="kirimPesan()">Kirim Pesan via WhatsApp</button>
+        </div>
+    </div>
+
+    <footer>
+        <h2 style="color: var(--neon-blue);">AZ CAFE & POOL</h2>
+        <p style="margin: 15px 0; color: #888;">Jl. Raya Bandara Juanda No.A1, Sawotratap, Sidoarjo</p>
+        <p><i class="fab fa-instagram"></i> @azcafeandpool</p>
+        <p style="margin-top: 40px; font-size: 0.7rem; color: #444;">© 2026 AZ CAFE & POOL. Premium Quality.</p>
+    </footer>
+
+    <a href="https://wa.me/6282131335543" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function kirimPesan() {
+            const nama = document.getElementById('nama').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const jam = document.getElementById('jam').value;
+            const durasi = document.getElementById('durasi').value;
+            const nomorWA = "6282131335543";
+
+            if (!nama || !tanggal || !jam) {
+                alert("Harap lengkapi semua data sebelum mengirim!");
+                return;
+            }
+
+            const teks = `Halo Admin AZ Cafe & Pool,\n\nSaya ingin reservasi meja biliar:\n- *Nama:* ${nama}\n- *Tanggal:* ${tanggal}\n- *Jam:* ${jam}\n- *Durasi:* ${durasi}\n\nMohon dicek ketersediaannya ya. Terima kasih!`;
+            const link = `https://wa.me/${nomorWA}?text=${encodeURIComponent(teks)}`;
+            
+            window.open(link, '_blank');
+        }
+    </script>
+
+</body>
+</html>
